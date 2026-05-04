@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Emma Watson — A Tribute</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #fdf8f4;
+            --ivory: #faf5ef;
+            --blush: #e8d5c8;
+            --rose-gold: #c4956a;
+            --deep-rose: #a67c52;
+            --charcoal: #2c2c2c;
+            --soft-black: #1a1a1a;
+            --white: #ffffff;
+            --gold: #d4a574;
+            --dusty-pink: #d4b8a8;
+            --mauve: #b8a0a0;
+            --text-dark: #2d2d2d;
+            --text-medium: #5c5c5c;
+            --text-light: #8a8a8a;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 30px 70px rgba(0, 0, 0, 0.15);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+            --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ──────────────── NAVIGATION ──────────────── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(253, 248, 244, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+            padding: 0.7rem 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.5px;
+            transition: color 0.4s ease;
+            text-decoration: none;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav.scrolled .nav-logo {
+            color: var(--soft-black);
+            text-shadow: none;
+        }
+
+        .nav-logo span {
+            font-style: italic;
+            color: var(--rose-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.3s ease;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav.scrolled .nav-links a {
+            color: var(--text-medium);
+            text-shadow: none;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--rose-gold);
+            transition: width 0.35s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: var(--rose-gold);
+            text-shadow: none;
+        }
+        .nav.scrolled .nav-links a:hover {
+            color: var(--rose-gold);
+        }
+
+        .nav-cta {
+            background: var(--rose-gold);
+            color: #fff !important;
+            padding: 0.5rem 1.3rem !important;
+            border-radius: 50px;
+            transition: all 0.3s ease !important;
+            text-shadow: none !important;
+            font-weight: 600 !important;
+        }
+        .nav-cta:hover {
+            background: var(--deep-rose);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(164, 120, 80, 0.35);
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Mobile menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        .nav.scrolled .hamburger span {
+            background: var(--soft-black);
+        }
+
+        /* ──────────────── HERO SECTION ──────────────── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(160deg, #1a1a1a 0%, #2d2520 30%, #3a2f28 55%, #1f1b18 100%);
+            overflow: hidden;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-bg-particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .hero-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(212, 167, 116, 0.25);
+            animation: floatUp 8s infinite ease-in-out;
+        }
+
+        @keyframes floatUp {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translateY(-60px) scale(1.6);
+                opacity: 0.15;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 0.3rem;
+            animation: fadeInUp 1s ease 0.15s forwards;
+            opacity: 0;
+        }
+
+        .hero-title .italic {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--rose-gold);
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.75);
+            letter-spacing: 1px;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.45s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2.2rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--rose-gold);
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(164, 120, 80, 0.4);
+        }
+        .btn-primary:hover {
+            background: var(--deep-rose);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 38px rgba(164, 120, 80, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        .hero-scroll-indicator svg {
+            width: 32px;
+            height: 32px;
+            stroke: rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(12px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ──────────────── SECTION STYLES ──────────────── */
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--soft-black);
+            text-align: center;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto 3.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* ──────────────── ABOUT SECTION ──────────────── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            aspect-ratio: 3 / 4;
+            background: linear-gradient(145deg, #e8d5c8 0%, #d4b8a8 40%, #c9a98f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image-placeholder {
+            text-align: center;
+            color: #fff;
+            padding: 2rem;
+        }
+        .about-image-placeholder .icon-frame {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.2));
+        }
+        .about-image-placeholder p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 1px;
+        }
+
+        .about-image-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--white);
+            color: var(--soft-black);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-md);
+            letter-spacing: 0.5px;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            color: var(--soft-black);
+        }
+        .about-text p {
+            color: var(--text-medium);
+            margin-bottom: 1.2rem;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+        .about-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--rose-gold);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ──────────────── FILMOGRAPHY ──────────────── */
+        .film-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .film-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        .film-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        .film-card-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+        .film-card-image .img-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .film-card:hover .img-placeholder {
+            transform: scale(1.06);
+        }
+        .film-card-image .film-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--rose-gold);
+            color: #fff;
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .film-card-body {
+            padding: 1.5rem;
+        }
+        .film-card-body h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+            color: var(--soft-black);
+        }
+        .film-card-body .role {
+            font-size: 0.85rem;
+            color: var(--rose-gold);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .film-card-body .year {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.3rem;
+        }
+
+        /* ──────────────── ACTIVISM ──────────────── */
+        .activism-section {
+            background: var(--soft-black);
+            color: #fff;
+            padding: 6rem 2rem;
+        }
+        .activism-section .section-label {
+            color: var(--rose-gold);
+        }
+        .activism-section .section-title {
+            color: #fff;
+        }
+        .activism-section .section-desc {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .activism-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .activism-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            text-align: center;
+            transition: all var(--transition);
+            backdrop-filter: blur(6px);
+        }
+        .activism-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        .activism-card .icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(212, 167, 116, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 1.6rem;
+        }
+        .activism-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+        .activism-card p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+
+        /* ──────────────── QUOTES ──────────────── */
+        .quotes-section {
+            background: var(--ivory);
+        }
+        .quote-slider {
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 200px;
+        }
+        .quote-slide {
+            text-align: center;
+            animation: fadeInUp 0.6s ease;
+            display: none;
+        }
+        .quote-slide.active {
+            display: block;
+        }
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-style: italic;
+            color: var(--soft-black);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .quote-text::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--rose-gold);
+            position: absolute;
+            top: -30px;
+            left: -20px;
+            opacity: 0.35;
+            font-family: 'Playfair Display', serif;
+        }
+        .quote-author {
+            font-weight: 600;
+            color: var(--rose-gold);
+            letter-spacing: 1px;
+        }
+        .quote-dots {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .quote-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d4c4b8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .quote-dot.active {
+            background: var(--rose-gold);
+            transform: scale(1.3);
+        }
+
+        /* ──────────────── GALLERY ──────────────── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto auto;
+            gap: 1rem;
+            grid-template-areas:
+                'a a b c'
+                'a a d e';
+        }
+        .gallery-item {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #e8d5c8, #d4b8a8, #c9a98f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-item:nth-child(1) {
+            grid-area: a;
+            aspect-ratio: auto;
+            background: linear-gradient(160deg, #c9a98f, #b8957a, #a0785a);
+        }
+        .gallery-item:nth-child(2) {
+            grid-area: b;
+            background: linear-gradient(135deg, #d4c4b8, #c4b0a0, #b89d8a);
+        }
+        .gallery-item:nth-child(3) {
+            grid-area: c;
+            background: linear-gradient(135deg, #e0d0c4, #d0bfb0, #c5aa95);
+        }
+        .gallery-item:nth-child(4) {
+            grid-area: d;
+            background: linear-gradient(135deg, #dcc8b8, #ccb5a4, #ba9f8c);
+        }
+        .gallery-item:nth-child(5) {
+            grid-area: e;
+            background: linear-gradient(135deg, #e5d5c8, #d5c2b2, #c8ad98);
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-lg);
+            z-index: 5;
+        }
+        .gallery-item .gallery-emoji {
+            font-size: 3rem;
+            opacity: 0.7;
+            transition: all 0.4s ease;
+        }
+        .gallery-item:hover .gallery-emoji {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+        .gallery-item .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 500;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* ──────────────── FAN ZONE ──────────────── */
+        .fan-zone {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--ivory) 100%);
+        }
+        .fan-form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem 1.1rem;
+            border: 2px solid #e8e0d8;
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: var(--ivory);
+            color: var(--text-dark);
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--rose-gold);
+            box-shadow: 0 0 0 4px rgba(196, 149, 106, 0.1);
+            background: #fff;
+        }
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--rose-gold);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: all 0.35s ease;
+            margin-top: 0.5rem;
+        }
+        .form-submit:hover {
+            background: var(--deep-rose);
+            box-shadow: 0 10px 30px rgba(164, 120, 80, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ──────────────── FOOTER ──────────────── */
+        .footer {
+            background: var(--soft-black);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+        .footer-logo span {
+            font-style: italic;
+            color: var(--rose-gold);
+        }
+        .footer p {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+        .footer .heart {
+            color: #e85d75;
+        }
+
+        /* ──────────────── RESPONSIVE ──────────────── */
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .about-image-wrapper {
+                aspect-ratio: 4/5;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-areas:
+                    'a a'
+                    'b c'
+                    'd e';
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                flex-direction: column;
+                background: rgba(30, 30, 30, 0.97);
+                backdrop-filter: blur(20px);
+                padding: 5rem 2rem 2rem;
+                gap: 1.8rem;
+                transition: right 0.4s ease;
+                z-index: 1000;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .nav-links a {
+                font-size: 1rem;
+                color: #fff !important;
+                text-shadow: none !important;
+            }
+            .nav.scrolled .nav-links a {
+                color: #fff !important;
+            }
+            .nav-cta {
+                display: inline-block;
+                text-align: center;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .fan-form-wrapper {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .section {
+                padding: 4rem 1.2rem;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .film-grid {
+                grid-template-columns: 1fr;
+            }
+            .activism-cards {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas:
+                    'a a'
+                    'b c'
+                    'd e';
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+                max-width: 280px;
+            }
+            .about-stats {
+                gap: 1rem;
+                justify-content: center;
+            }
+            .stat-number {
+                font-size: 1.6rem;
+            }
+            .nav {
+                padding: 0.8rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ──────────────── NAVIGATION ──────────────── -->
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">Your <span>Emma</span> Watson</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#films" onclick="closeMenu()">Films</a></li>
+                <li><a href="#activism" onclick="closeMenu()">Activism</a></li>
+                <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
+                <li><a href="#fan-zone" class="nav-cta" onclick="closeMenu()">Fan Zone</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ──────────────── HERO SECTION ──────────────── -->
+    <section class="hero" id="home">
+        <div class="hero-bg-particles">
+            <div class="hero-particle" style="width:6px;height:6px;top:20%;left:15%;animation-delay:0s;"></div>
+            <div class="hero-particle" style="width:4px;height:4px;top:30%;left:70%;animation-delay:1.5s;"></div>
+            <div class="hero-particle" style="width:8px;height:8px;top:55%;left:25%;animation-delay:3s;"></div>
+            <div class="hero-particle" style="width:5px;height:5px;top:65%;left:60%;animation-delay:4.5s;"></div>
+            <div class="hero-particle" style="width:3px;height:3px;top:40%;left:80%;animation-delay:2s;"></div>
+            <div class="hero-particle" style="width:7px;height:7px;top:75%;left:40%;animation-delay:5s;"></div>
+            <div class="hero-particle" style="width:5px;height:5px;top:10%;left:50%;animation-delay:3.5s;"></div>
+            <div class="hero-particle" style="width:6px;height:6px;top:50%;left:10%;animation-delay:6s;"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">✦ A Tribute Site ✦</p>
+            <h1 class="hero-title">Your <span class="italic">Emma</span><br>Watson</h1>
+            <p class="hero-subtitle">Actress &bull; Activist &bull; Icon</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-primary">Discover Her Story</a>
+                <a href="#films" class="btn btn-outline">Explore Films</a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+        </div>
+    </section>
+
+    <!-- ──────────────── ABOUT SECTION ──────────────── -->
+    <section class="section" id="about">
+        <div class="section-inner">
+            <p class="section-label">Get To Know Her</p>
+            <h2 class="section-title">About Emma Watson</h2>
+            <p class="section-desc">From a young witch at Hogwarts to a global voice for equality — Emma's journey is nothing short of extraordinary.</p>
+            <div class="about-grid">
+                <div class="about-image-wrapper">
+                    <div class="about-image-placeholder">
+                        <div class="icon-frame">🌟</div>
+                        <p>Emma Charlotte Duerre Watson</p>
+                    </div>
+                    <div class="about-image-badge">✨ Born April 15, 1990</div>
+                </div>
+                <div class="about-text">
+                    <h3>A Life in the Spotlight — With Purpose</h3>
+                    <p>Emma Watson captured hearts worldwide as Hermione Granger in the <em>Harry Potter</em> series, growing up on screen across a decade of cinematic magic. But her story didn't end at Hogwarts.</p>
+                    <p>She went on to star in acclaimed films like <strong>The Perks of Being a Wallflower</strong>, <strong>Beauty and the Beast</strong>, and <strong>Little Women</strong>, while also graduating from Brown University with a degree in English Literature.</p>
+                    <p>In 2014, Emma was appointed a <strong>UN Women Goodwill Ambassador</strong> and launched the groundbreaking <strong>HeForShe</strong> campaign, calling on men to join the fight for gender equality. Her speech at the United Nations remains one of the most-watched and influential addresses of the decade.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">20+</div>
+                            <div class="stat-label">Film Credits</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1.6B+</div>
+                            <div class="stat-label">Box Office (USD)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Years of Activism</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────────────── FILMOGRAPHY ──────────────── -->
+    <section class="section" id="films" style="background:#faf5ef;">
+        <div class="section-inner">
+            <p class="section-label">On Screen</p>
+            <h2 class="section-title">Iconic Roles</h2>
+            <p class="section-desc">From blockbusters to indie gems — here are some of Emma's most memorable performances.</p>
+            <div class="film-grid">
+                <div class="film-card">
+                    <div class="film-card-image">
+                        <img src="https://picsum.photos/seed/hp1/400/260" alt="Harry Potter" class="img-placeholder" loading="lazy">
+                        <span class="film-badge">2001–2011</span>
+                    </div>
+                    <div class="film-card-body">
+                        <h4>Harry Potter Series</h4>
+                        <p class="role">Hermione Granger</p>
+                        <p class="year">8 Films &bull; Global Phenomenon</p>
+                    </div>
+                </div>
+                <div class="film-card">
+                    <div class="film-card-image">
+                        <img src="https://picsum.photos/seed/perks/400/260" alt="Perks of Being a Wallflower" class="img-placeholder" loading="lazy">
+                        <span class="film-badge">2012</span>
+                    </div>
+                    <div class="film-card-body">
+                        <h4>The Perks of Being a Wallflower</h4>
+                        <p class="role">Sam</p>
+                        <p class="year">Critically Acclaimed</p>
+                    </div>
+                </div>
+                <div class="film-card">
+                    <div class="film-card-image">
+                        <img src="https://picsum.photos/seed/batb/400/260" alt="Beauty and the Beast" class="img-placeholder" loading="lazy">
+                        <span class="film-badge">2017</span>
+                    </div>
+                    <div class="film-card-body">
+                        <h4>Beauty and the Beast</h4>
+                        <p class="role">Belle</p>
+                        <p class="year">$1.2B+ Box Office</p>
+                    </div>
+                </div>
+                <div class="film-card">
+                    <div class="film-card-image">
+                        <img src="https://picsum.photos/seed/lw/400/260" alt="Little Women" class="img-placeholder" loading="lazy">
+                        <span class="film-badge">2019</span>
+                    </div>
+                    <div class="film-card-body">
+                        <h4>Little Women</h4>
+                        <p class="role">Meg March</p>
+                        <p class="year">Oscar-Nominated Film</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────────────── ACTIVISM ──────────────── -->
+    <section class="activism-section" id="activism">
+        <div class="section-inner">
+            <p class="section-label">Beyond The Screen</p>
+            <h2 class="section-title">Activism & Advocacy</h2>
+            <p class="section-desc">Emma uses her platform to champion gender equality, sustainable fashion, and education for all.</p>
+            <div class="activism-cards">
+                <div class="activism-card">
+                    <div class="icon-circle">🌍</div>
+                    <h4>HeForShe Campaign</h4>
+                    <p>Launched at the UN in 2014, HeForShe invites men to stand in solidarity with women for gender equality worldwide.</p>
+                </div>
+                <div class="activism-card">
+                    <div class="icon-circle">👗</div>
+                    <h4>Sustainable Fashion</h4>
+                    <p>Emma champions ethical fashion, wearing eco-friendly designs on red carpets and promoting conscious consumerism.</p>
+                </div>
+                <div class="activism-card">
+                    <div class="icon-circle">📚</div>
+                    <h4>Our Shared Shelf</h4>
+                    <p>Her feminist book club encourages readers to explore intersectional literature and engage in meaningful dialogue.</p>
+                </div>
+                <div class="activism-card">
+                    <div class="icon-circle">🎓</div>
+                    <h4>Education Advocacy</h4>
+                    <p>As a Brown University graduate, Emma consistently advocates for accessible education, especially for girls globally.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────────────── QUOTES ──────────────── -->
+    <section class="section quotes-section" id="quotes">
+        <div class="section-inner">
+            <p class="section-label">Words to Live By</p>
+            <h2 class="section-title">Emma's Wisdom</h2>
+            <div class="quote-slider" id="quoteSlider">
+                <div class="quote-slide active">
+                    <p class="quote-text">If not me, who? If not now, when?</p>
+                    <p class="quote-author">— Emma Watson, UN Speech 2014</p>
+                </div>
+                <div class="quote-slide">
+                    <p class="quote-text">I don't want other people to decide who I am. I want to decide that for myself.</p>
+                    <p class="quote-author">— Emma Watson</p>
+                </div>
+                <div class="quote-slide">
+                    <p class="quote-text">The less you reveal, the more people can wonder.</p>
+                    <p class="quote-author">— Emma Watson</p>
+                </div>
+                <div class="quote-slide">
+                    <p class="quote-text">It is time that we all see gender as a spectrum instead of two sets of opposing ideals.</p>
+                    <p class="quote-author">— Emma Watson, HeForShe</p>
+                </div>
+                <div class="quote-slide">
+                    <p class="quote-text">I truly, truly believe that beauty is something that comes from within.</p>
+                    <p class="quote-author">— Emma Watson</p>
+                </div>
+            </div>
+            <div class="quote-dots" id="quoteDots"></div>
+        </div>
+    </section>
+
+    <!-- ──────────────── GALLERY ──────────────── -->
+    <section class="section" id="gallery">
+        <div class="section-inner">
+            <p class="section-label">Moments</p>
+            <h2 class="section-title">Gallery</h2>
+            <p class="section-desc">Celebrating the elegance, strength, and grace of Emma Watson through the years.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <span class="gallery-emoji">🎬</span>
+                    <div class="gallery-overlay">Red Carpet Magic</div>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-emoji">🎤</span>
+                    <div class="gallery-overlay">UN Speech</div>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-emoji">📸</span>
+                    <div class="gallery-overlay">Photoshoot</div>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-emoji">🌿</span>
+                    <div class="gallery-overlay">Eco Advocate</div>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-emoji">✨</span>
+                    <div class="gallery-overlay">Award Night</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────────────── FAN ZONE ──────────────── -->
+    <section class="section fan-zone" id="fan-zone">
+        <div class="section-inner">
+            <p class="section-label">Join The Community</p>
+            <h2 class="section-title">Fan Zone</h2>
+            <p class="section-desc">Share your love for Emma! Send a message, share your favorite film, or just say hi.</p>
+            <div class="fan-form-wrapper">
+                <form id="fanForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="film">Favorite Emma Film</label>
+                        <select id="film">
+                            <option value="">Select a film...</option>
+                            <option>Harry Potter Series</option>
+                            <option>The Perks of Being a Wallflower</option>
+                            <option>Beauty and the Beast</option>
+                            <option>Little Women</option>
+                            <option>The Bling Ring</option>
+                            <option>Colonia</option>
+                            <option>Regression</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" rows="4" placeholder="Write your message to Emma or share why you admire her..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send with Love 💌</button>
+                </form>
+                <p id="formFeedback" style="text-align:center;margin-top:1rem;color:var(--rose-gold);font-weight:500;display:none;"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──────────────── FOOTER ──────────────── -->
+    <footer class="footer">
+        <div class="footer-logo">Your <span>Emma</span> Watson</div>
+        <p>A fan tribute celebrating the incredible Emma Watson.</p>
+        <p>Made with <span class="heart">❤️</span> by admirers around the world &bull; Not affiliated with Emma Watson</p>
+        <p style="margin-top:1rem;font-size:0.8rem;color:rgba(255,255,255,0.4);">&copy; 2026 Your Emma Watson Fan Site. All rights reserved.</p>
+    </footer>
+
+    <!-- ──────────────── SCRIPTS ──────────────── -->
+    <script>
+        // ── Navbar scroll effect ──
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ── Mobile menu toggle ──
+        const navLinks = document.getElementById('navLinks');
+        const hamburger = document.getElementById('hamburger');
+
+        function toggleMenu() {
+            navLinks.classList.toggle('open');
+        }
+
+        function closeMenu() {
+            navLinks.classList.remove('open');
+        }
+
+        // Close menu on outside click
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+                navLinks.classList.remove('open');
+            }
+        });
+
+        // ── Quote slider ──
+        const slides = document.querySelectorAll('.quote-slide');
+        const dotsContainer = document.getElementById('quoteDots');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        // Create dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.classList.add('quote-dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+
+        const dots = document.querySelectorAll('.quote-dot');
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            const next = (currentSlide + 1) % totalSlides;
+            goToSlide(next);
+        }
+
+        // Auto-rotate quotes every 6 seconds
+        let quoteInterval = setInterval(nextSlide, 6000);
+
+        // Pause on hover
+        const quoteSlider = document.getElementById('quoteSlider');
+        quoteSlider.addEventListener('mouseenter', () => clearInterval(quoteInterval));
+        quoteSlider.addEventListener('mouseleave', () => {
+            quoteInterval = setInterval(nextSlide, 6000);
+        });
+
+        // ── Fan form submission ──
+        function handleSubmit(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('formFeedback');
+            feedback.textContent = 'Thank you for your message! You\'re a true fan. ✨';
+            feedback.style.display = 'block';
+            document.getElementById('fanForm').reset();
+
+            // Hide feedback after 5 seconds
+            setTimeout(() => {
+                feedback.style.display = 'none';
+            }, 5000);
+        }
+
+        // ── Scroll reveal animation ──
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections
+        document.querySelectorAll('.film-card, .activism-card, .gallery-item, .about-text, .about-image-wrapper')
+            .forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1)';
+                observer.observe(el);
+            });
+
+        // Trigger initial visibility for elements already in view
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.film-card, .activism-card, .gallery-item, .about-text, .about-image-wrapper')
+                .forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight) {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }
+                });
+        });
+
+        // ── Smooth scroll for all anchor links ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        console.log('%c✨ Your Emma Watson %c— A Tribute Site %c✨',
+            'font-size:1.4rem;color:#c4956a;font-family:serif;',
+            'font-size:1rem;color:#5c5c5c;',
+            'font-size:1.4rem;color:#c4956a;');
+        console.log('%cThanks for visiting! This is a fan-made tribute site.',
+            'color:#8a8a8a;font-style:italic;');
+    </script>
+</body>
+</html>
